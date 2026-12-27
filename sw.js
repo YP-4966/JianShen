@@ -1,6 +1,6 @@
 // 健身房器械使用指南 - Service Worker（PWA 离线缓存）
-const CACHE = "jianshen-v15";
-const CORE = ["./", "./index.html", "./css/style.css", "./js/data.js", "./js/main.js", "./manifest.webmanifest"];
+const CACHE = "jianshen-v16";
+const CORE = ["./", "./index.html", "./css/style.css?v=39", "./js/data.js?v=39", "./js/main.js?v=39", "./manifest.webmanifest"];
 
 // 安装：预缓存核心资源
 self.addEventListener("install", function (e) {

@@ -1,6 +1,6 @@
 ==========================================================
   健身房器械使用指南 —— 项目速览
-  更新时间：2026-12-27    当前版本：v38
+  更新时间：2026-12-27    当前版本：v39
 ==========================================================
 
 【一句话说明】
@@ -11,7 +11,7 @@
 
 ---- 在线地址与安装 ------------------------------------------
 - 网页版：https://yp-4966.github.io/JianShen/
-- 安卓包：downloads/gymguide.apk   （⚠ 内容还停在 v33，落后于网页 v38）
+- 安卓包：downloads/gymguide.apk   （⚠ 已同步网页 v39 内容：156 个动作 + WebP 动图）
 - 手机装法：浏览器打开网页 → 「添加到主屏幕」即可以 PWA 方式离线使用
 
 ---- 里面有什么（10 板块 / 156 动作）--------------------------
@@ -43,7 +43,7 @@
 - 纯前端静态站：原生 HTML + CSS + JS，无框架、无构建、无后端
 - 数据驱动：所有内容都在 js/data.js，页面由 js/main.js 渲染
 - PWA：manifest.webmanifest（安装清单）+ sw.js（Service Worker）
-  缓存名 jianshen-v15，策略 stale-while-revalidate（先给缓存再后台更新）
+  缓存名 jianshen-v16，策略 stale-while-revalidate（先给缓存再后台更新）
 - 动图：media/ 下 156 张动图 WebP（180×180，约 12-24 帧），共约 4.8MB
   （v36 起由 GIF 转码而来，原全 GIF 约 13MB，加载明显加快）
 - 部署：GitHub Pages（main 分支根目录），push 后自动发布
@@ -52,14 +52,14 @@
 
 ---- 目录结构 ------------------------------------------------
 /workspace
-├── index.html              页面入口（引用资源带 ?v=38）
+├── index.html              页面入口（引用资源带 ?v=39）
 ├── css/style.css           全局样式（CSS 变量、网格、吸顶导航、弹窗）
 ├── js/data.js              数据源：CATEGORIES(10) + EXERCISES(156)  ← 改内容只动这里
 ├── js/main.js              逻辑：渲染/排序/搜索筛选/收藏/记录/Tab/弹窗
 ├── media/                  156 个动作动图（.webp）
 ├── icons/                  icon-192.png / icon-512.png
 ├── manifest.webmanifest    PWA 清单
-├── sw.js                   离线缓存（改此处缓存名要升 v14 → v15）
+├── sw.js                   离线缓存（改此处缓存名要升 v16 → v17）
 ├── downloads/              gymguide.apk（v33）、gym.keystore
 ├── README.md               详细项目文档
 └── 项目速览.txt            本文件
@@ -91,19 +91,15 @@ js/data.js 的 EXERCISES 数组，一条动作：
      git config user.name  "YP-4966"
      git config user.email "YP-4966@users.noreply.github.com"
 改完记得同步三处版本号（避免手机/浏览器读旧缓存）：
-  index.html 的 ?v=38  →  ?v=39
-  sw.js 的 jianshen-v15 → jianshen-v16
+  index.html 的 ?v=39  →  ?v=40
+  sw.js 的 jianshen-v16 → jianshen-v17（含 CORE 里三处 ?v=）
   README.md 的版本号
 小校验习惯：node --check js/data.js js/main.js sw.js
 
 ---- 已知待办 / 注意点 ---------------------------------------
-1. APK 仍是 v33 内容，与网页 v38 不同步；需要时得重新打包
-2. sw.js 预缓存的 CORE 用的是裸路径（./css/style.css），
-   而 index.html 引用带 ?v=38，两者不匹配 → 首次离线的核心资源预缓存实际不太生效
-3. 搜索筛选会覆盖拉伸板块的「按部位」筛选结果（两套筛选状态没打通）
-4. 关闭「我的」弹窗时 favOnly 状态未重置
-5. setFavOnly 里 navFav.classList.toggle('on', favOnly) 是冗余代码
-（以上 2–5 都是小毛病，不影响正常使用；需要时再修）
+1. APK 已同步网页 v39 内容（156 动作 + WebP 动图），但 APK 内部
+   versionName/versionCode 未改（仍是旧号），同密钥可直接覆盖安装
+2. 暂无其他已知问题（v39 已修 sw 预缓存、拉伸筛选脱钩、favOnly 重置、冗余代码）
 
 ---- 版本演进（近况速记）------------------------------------
   v25  稳定版：三 Tab + 搜索筛选 + 收藏 + 训练记录 + PWA + APK

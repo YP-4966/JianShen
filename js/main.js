@@ -54,6 +54,9 @@
     return EQUIP_RANK[ex.equipment] !== undefined ? EQUIP_RANK[ex.equipment] : 8;
   }
 
+  // 拉伸板块「今天我练了哪个部位」筛选状态
+  let relaxFilter = "";
+
   function renderCategories() {
     const frag = document.createDocumentFragment();
 
@@ -107,12 +110,8 @@
           if (!chip) return;
           $$(".relax-chip", relaxBar).forEach(function (c) { c.classList.remove("on"); });
           chip.classList.add("on");
-          const sel = chip.dataset.relax;
-          $$(".card", grid).forEach(function (card) {
-            const ex = exById[card.dataset.exId];
-            const ok = !sel || (ex.relax || []).indexOf(sel) !== -1;
-            card.style.display = ok ? "" : "none";
-          });
+          relaxFilter = chip.dataset.relax;
+          applyFilter();
         });
       }
 
@@ -214,7 +213,6 @@
   }
   function setFavOnly(on) {
     favOnly = on;
-    navFav.classList.toggle("on", favOnly);
     applyFilter();
   }
   navFav.addEventListener("click", function () {
@@ -343,6 +341,7 @@
     if (eqSelect.value && ex.equipment !== eqSelect.value) return false;
     if (levelSelect.value && ex.level !== levelSelect.value) return false;
     if (favOnly && !favs.has(ex.id)) return false;
+    if (ex.cat === "stretch" && relaxFilter && (ex.relax || []).indexOf(relaxFilter) === -1) return false;
     return true;
   }
 
@@ -354,7 +353,8 @@
         card.style.display = show ? "" : "none";
         if (show) secVisible++;
       });
-      sec.style.display = secVisible ? "" : "none";
+      // 拉伸板块选了推荐部位时保留筛选条，便于随时切换
+      sec.style.display = secVisible || (sec.id === "cat-stretch" && relaxFilter) ? "" : "none";
     });
   }
 
@@ -442,6 +442,7 @@
   function closeMeOverlay() {
     meOverlay.classList.remove("open");
     unlockScroll();
+    if (favOnly) setFavOnly(false);
   }
   $("#tab-me").addEventListener("click", function () {
     setActiveTab(this);
